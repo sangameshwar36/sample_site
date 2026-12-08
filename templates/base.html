@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Horizon Institute of Technology{% endblock %} | HIT</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-logo">H</span>
+        <span class="brand-text">
+          <strong>Horizon Institute of Technology</strong>
+          <small>Autonomous · NAAC A++ · Est. 1998</small>
+        </span>
+      </a>
+      <nav class="nav">
+        {% set links = [('/', 'Home'), ('/departments', 'Departments'), ('/admissions', 'Admissions'),
+                        ('/campus-life', 'Campus Life'), ('/contact', 'Contact')] %}
+        {% for href, label in links %}
+          <a href="{{ href }}" class="{{ 'active' if nav_path == href }}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  {% if chaos.unhealthy or chaos.delay_ms or chaos.simulated_cpu_percent is not none %}
+  <div class="chaos-banner">
+    ⚠ Chaos active on {{ server_name }}:
+    {% if chaos.delay_ms %}delay {{ chaos.delay_ms }} ms {% endif %}
+    {% if chaos.simulated_cpu_percent is not none %}· CPU {{ chaos.simulated_cpu_percent|round|int }}% {% endif %}
+    {% if chaos.unhealthy %}· UNHEALTHY{% endif %}
+  </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Horizon Institute of Technology</strong>
+        <p>Knowledge Park, Outer Ring Road, Bengaluru 560103</p>
+      </div>
+      <div>
+        <p>© 2026 HIT · A demo portal for load-balancer testing</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Load-test control panel (drawer) ===== -->
+  <aside id="chaos-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Load Test Control Panel</h3>
+      <button type="button" class="drawer-close" data-drawer-toggle aria-label="Close">×</button>
+    </div>
+    <p class="muted small">
+      Commands go to whichever instance serves them. Through the load balancer that may be any
+      instance; open <code>http://host:PORT/</code> directly to target one server.
+    </p>
+    <label>Delay (ms)
+      <input id="chaos-delay" type="number" value="2000" min="0" max="60000" step="100">
+    </label>
+    <button type="button" class="btn btn-sm" data-chaos="delay">Apply delay</button>
+
+    <label>Simulated CPU (%)
+      <input id="chaos-cpu" type="number" value="90" min="0" max="100">
+    </label>
+    <label>Real CPU burn (seconds, 0 = none)
+      <input id="chaos-burn" type="number" value="0" min="0" max="120">
+    </label>
+    <button type="button" class="btn btn-sm" data-chaos="cpu">Apply CPU load</button>
+
+    <div class="drawer-row">
+      <button type="button" class="btn btn-sm btn-danger" data-chaos="unhealthy">Make unhealthy</button>
+      <button type="button" class="btn btn-sm btn-ok" data-chaos="reset">Reset</button>
+    </div>
+    <pre id="chaos-output" class="chaos-output">No command sent yet.</pre>
+  </aside>
+
+  <!-- ===== Fixed server badge (rendered last so the ms figure covers the whole page) ===== -->
+  <div class="server-badge {{ 'badge-bad' if chaos.unhealthy }}" id="server-badge"
+       data-server="{{ server_name }}" data-port="{{ server_port }}">
+    <span class="badge-dot"></span>
+    <span><b>Served By:</b> {{ server_name }} (Port {{ server_port }})</span>
+    <span class="sep">|</span>
+    <span><b>Generated in:</b> {{ render_ms() }} ms</span>
+    <span class="sep">|</span>
+    <span><b>Request time:</b> {{ request_timestamp }}</span>
+    <button type="button" class="badge-btn" data-drawer-toggle>⚙ Load Test Panel</button>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

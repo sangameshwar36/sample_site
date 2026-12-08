@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Contact &amp; Support{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>Contact &amp; Support</h1>
+    <p>We're here to help prospective students, parents, alumni and partners.</p>
+  </div>
+</section>
+
+<section class="container section two-col">
+  <div>
+    <h2>Campus Address</h2>
+    <div class="card">
+      <p><strong>Horizon Institute of Technology</strong><br>
+         Knowledge Park, Outer Ring Road<br>
+         Bengaluru, Karnataka 560103, India</p>
+      <p>📞 +91 80 4000 1234 &nbsp;·&nbsp; ✉ info@horizon-tech.example.edu</p>
+      <p class="muted small">Office hours: Mon–Fri 9:00–17:30, Sat 9:00–13:00</p>
+    </div>
+
+    <h2>Department Directory</h2>
+    <table class="table">
+      <thead><tr><th>Office</th><th>Contact person</th><th>Phone</th><th>Email</th></tr></thead>
+      <tbody>
+        <tr><td>Admissions</td><td>Mr. Rahul Desai</td><td>ext. 101</td><td>admissions@horizon-tech.example.edu</td></tr>
+        <tr><td>Computer Science</td><td>Dr. Ananya Rao</td><td>ext. 210</td><td>cse@horizon-tech.example.edu</td></tr>
+        <tr><td>Electronics &amp; Comm.</td><td>Dr. Vikram Menon</td><td>ext. 220</td><td>ece@horizon-tech.example.edu</td></tr>
+        <tr><td>Mechanical</td><td>Dr. Suresh Iyer</td><td>ext. 230</td><td>mech@horizon-tech.example.edu</td></tr>
+        <tr><td>Civil</td><td>Dr. Meera Kulkarni</td><td>ext. 240</td><td>civil@horizon-tech.example.edu</td></tr>
+        <tr><td>Placements</td><td>Ms. Kavya Nair</td><td>ext. 150</td><td>placements@horizon-tech.example.edu</td></tr>
+        <tr><td>Hostel Office</td><td>Mr. Arjun Patil</td><td>ext. 170</td><td>hostels@horizon-tech.example.edu</td></tr>
+        <tr><td>IT Helpdesk</td><td>Support Desk</td><td>ext. 199</td><td>helpdesk@horizon-tech.example.edu</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <h2>Live API Status</h2>
+    <div class="card status-widget" id="status-widget">
+      <div class="status-head">
+        <span class="status-light" id="status-light"></span>
+        <strong id="status-text">Checking…</strong>
+      </div>
+      <dl class="status-grid">
+        <dt>Answered by</dt><dd id="status-server">–</dd>
+        <dt>HTTP status</dt><dd id="status-code">–</dd>
+        <dt>Round-trip</dt><dd id="status-rtt">–</dd>
+        <dt>Server uptime</dt><dd id="status-uptime">–</dd>
+        <dt>Checked at</dt><dd id="status-time">–</dd>
+      </dl>
+      <div class="status-actions">
+        <button type="button" class="btn btn-sm" id="status-refresh">Check now</button>
+        <label class="small"><input type="checkbox" id="status-auto" checked> Auto-refresh every 3s</label>
+      </div>
+      <p class="muted small">Each check is a separate <code>GET /api/status</code> call, so behind a load balancer
+        consecutive checks may be answered by different instances.</p>
+      <h4>Recent checks</h4>
+      <ul class="status-history" id="status-history"></ul>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>initStatusWidget();</script>
+{% endblock %}

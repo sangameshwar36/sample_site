@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Admissions{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>Admissions 2027–28</h1>
+    <p>Join a community of builders, researchers and innovators.</p>
+  </div>
+</section>
+
+{% if submission %}
+<div class="container">
+  <div class="alert alert-success" id="inquiry-confirmation">
+    <strong>✔ Inquiry received!</strong>
+    Thank you, {{ submission.name }}. Your inquiry for <em>{{ submission.program }}</em> was recorded
+    with reference <code>{{ submission.reference }}</code>.
+    <div class="processed-by">
+      This POST request was processed by <strong>{{ server_name }}</strong> (Port {{ server_port }}) at {{ request_timestamp }}.
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<section class="container section two-col">
+  <div>
+    <h2>Eligibility Criteria</h2>
+    <ul class="check-list">
+      <li><strong>B.Tech:</strong> 10+2 with Physics, Mathematics and Chemistry/Computer Science, minimum 60% aggregate (55% for reserved categories).</li>
+      <li><strong>Entrance:</strong> Valid JEE Main score, or HIT Engineering Admission Test (HEAT) rank.</li>
+      <li><strong>Lateral entry:</strong> Diploma in Engineering with minimum 60%, admitted to 2nd year.</li>
+      <li><strong>M.Tech:</strong> B.E./B.Tech in a relevant discipline with a valid GATE score.</li>
+      <li><strong>Age:</strong> Applicants must have been born on or after 1 October 2006.</li>
+    </ul>
+
+    <h2>Important Dates</h2>
+    <table class="table">
+      <thead><tr><th>Event</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td>Online applications open</td><td>05 Jan 2027</td></tr>
+        <tr><td>Last date to apply</td><td>15 Apr 2027</td></tr>
+        <tr><td>HEAT entrance exam</td><td>09 May 2027</td></tr>
+        <tr><td>Results &amp; merit list</td><td>01 Jun 2027</td></tr>
+        <tr><td>Counselling &amp; seat allotment</td><td>15–25 Jun 2027</td></tr>
+        <tr><td>Classes commence</td><td>02 Aug 2027</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <h2>Fee Structure (per year)</h2>
+    <table class="table">
+      <thead><tr><th>Program</th><th>Tuition</th><th>Other fees</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>B.Tech CSE</td><td>₹1,80,000</td><td>₹25,000</td><td><strong>₹2,05,000</strong></td></tr>
+        <tr><td>B.Tech ECE</td><td>₹1,60,000</td><td>₹25,000</td><td><strong>₹1,85,000</strong></td></tr>
+        <tr><td>B.Tech ME</td><td>₹1,40,000</td><td>₹25,000</td><td><strong>₹1,65,000</strong></td></tr>
+        <tr><td>B.Tech CE</td><td>₹1,35,000</td><td>₹25,000</td><td><strong>₹1,60,000</strong></td></tr>
+        <tr><td>M.Tech (all)</td><td>₹1,20,000</td><td>₹20,000</td><td><strong>₹1,40,000</strong></td></tr>
+        <tr><td>Hostel (optional)</td><td colspan="2">Room + mess</td><td><strong>₹1,10,000</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="muted small">Merit scholarships of 25–100% tuition waiver are available for the top 10% of HEAT rankers.</p>
+
+    <div class="card form-card">
+      <h3>Admission Inquiry</h3>
+      <form method="post" action="/admissions" class="form">
+        <label>Full name<input name="name" required maxlength="100" placeholder="e.g. Priya Sharma"></label>
+        <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+        <label>Phone<input name="phone" type="tel" placeholder="+91 98xxxxxx10"></label>
+        <label>Program of interest
+          <select name="program">
+            <option>B.Tech Computer Science &amp; Engineering</option>
+            <option>B.Tech Electronics &amp; Communication</option>
+            <option>B.Tech Mechanical Engineering</option>
+            <option>B.Tech Civil Engineering</option>
+            <option>M.Tech</option>
+            <option>Ph.D.</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="3" placeholder="Your question…"></textarea></label>
+        <button class="btn" type="submit">Submit Inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

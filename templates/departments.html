@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>Academic Departments</h1>
+    <p>Four engineering departments, NBA-accredited programs, and research labs equipped by industry partners.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="grid grid-2">
+    {% for d in depts %}
+    <article class="card dept-card">
+      <div class="dept-head">
+        <span class="dept-icon">{{ d.icon }}</span>
+        <div>
+          <h3>{{ d.name }}</h3>
+          <span class="muted">Head of Department: {{ d.hod }}</span>
+        </div>
+      </div>
+      <div class="dept-stats">
+        <div><strong>{{ d.faculty }}</strong><span>Faculty</span></div>
+        <div><strong>{{ d.intake }}</strong><span>Annual intake</span></div>
+        <div><strong>{{ d.labs|length }}</strong><span>Labs</span></div>
+      </div>
+      <h4>Laboratories</h4>
+      <ul class="pill-list">
+        {% for lab in d.labs %}<li>{{ lab }}</li>{% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Programs Offered</h2>
+  <table class="table">
+    <thead><tr><th>Program</th><th>Duration</th><th>Departments</th></tr></thead>
+    <tbody>
+      <tr><td>B.Tech</td><td>4 years</td><td>CSE, ECE, ME, CE</td></tr>
+      <tr><td>M.Tech</td><td>2 years</td><td>CSE (AI &amp; ML), ECE (VLSI), ME (Robotics), CE (Structures)</td></tr>
+      <tr><td>Ph.D.</td><td>3–5 years</td><td>All departments</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}
